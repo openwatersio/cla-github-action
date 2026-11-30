@@ -11,6 +11,7 @@ commit that introduced it.
 
 ## Unreleased
 
+- Add `comment-when-signed`. Set it to `false` to skip the comment on pull requests whose contributors have all signed and rely on the check or status instead. An existing comment is still updated, and the opener authorship warning is still posted.
 - Run without `pull_request_target`. With `status-context`, the action reports its result as a commit status on the pull request's head, so a `workflow_run` workflow triggered by a secret-free `pull_request` workflow can check fork pull requests. `head-sha` selects the open pull request with that head through the API. Signing by comment updates the status instead of rerunning a workflow. Pull requests that share a head get an `error` status, and a check that overlaps a signature runs again. Without `status-context` the action behaves as before.
 - Check the parent fork daily and open one tracking issue per upstream tip with commits missing from this fork's history.
 - Open Waters maintains its own fork with pinned CI actions, Node 24 checks, weekly dependency updates, and verification of the committed action bundle.

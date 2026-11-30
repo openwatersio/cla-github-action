@@ -39,6 +39,14 @@ inputs:
   suggest-recheck:
     description: "Controls whether or not the action's comment should suggest that users comment `recheck`."
     default: "true"
+  comment-when-signed:
+    description: >
+      Post a comment on a pull request whose contributors have all signed.
+      Set to 'false' to comment only when someone still needs to sign, and
+      rely on the check or `status-context` status otherwise. An existing
+      comment is still updated when contributors sign, and the opener
+      authorship warning is still posted.
+    default: "true"
   require-opener-as-author:
     description: >
       When 'true' (the default), fail the check if the Pull Request opener is

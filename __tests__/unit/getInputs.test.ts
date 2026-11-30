@@ -42,6 +42,14 @@ describe('getInputs wrappers', () => {
     expect((inputs[fn] as () => boolean)()).toBe(false)
   })
 
+  it('commentWhenSigned defaults to true and reads "false"', () => {
+    expect(inputs.commentWhenSigned()).toBe(true)
+    setInput('comment-when-signed', 'false')
+    expect(inputs.commentWhenSigned()).toBe(false)
+    setInput('comment-when-signed', 'true')
+    expect(inputs.commentWhenSigned()).toBe(true)
+  })
+
   it('returns an empty string when the input is unset', () => {
     expect(inputs.getBranch()).toBe('')
   })

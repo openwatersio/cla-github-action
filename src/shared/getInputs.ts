@@ -51,6 +51,13 @@ export const lockPullRequestAfterMerge = (): boolean =>
 export const suggestRecheck = (): boolean => getBooleanInput('suggest-recheck')
 
 /**
+ * Whether to post a new comment on a pull request whose contributors have all
+ * signed. An existing comment is still updated either way.
+ */
+export const commentWhenSigned = (): boolean =>
+  getBooleanInput('comment-when-signed', true)
+
+/**
  * Whether the PR opener must be recorded as an author or co-author of at
  * least one commit in the PR. When true (the default), an opener who is not
  * in the authorship trail causes the check to fail — a guard against

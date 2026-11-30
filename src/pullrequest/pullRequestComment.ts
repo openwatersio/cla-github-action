@@ -3,7 +3,7 @@ import { context } from '@actions/github'
 import signatureWithPRComment from './signatureComment'
 import { commentContent } from './pullRequestCommentContent'
 import { CommitterMap, Committer, ReactedCommitterMap } from '../interfaces'
-import { getUseDcoFlag } from '../shared/getInputs'
+import { commentWhenSigned, getUseDcoFlag } from '../shared/getInputs'
 import { errorMessage } from '../shared/errors'
 
 export default async function prCommentSetup(
@@ -15,6 +15,11 @@ export default async function prCommentSetup(
   try {
     const claBotComment = await getComment()
     if (!claBotComment) {
+      // An opener mismatch is posted even when everyone has signed: it explains a
+      // failure, or flags an opener the maintainers may want to look at.
+      if (signed && !committerMap.openerMismatch && !commentWhenSigned()) {
+        return
+      }
       return createComment(signed, committerMap)
     } else if (claBotComment?.id) {
       if (signed) {
