@@ -74,7 +74,8 @@ describe('prCommentSetup', () => {
     http.assertClean()
   })
 
-  it('posts an all-signed comment when there is no prior bot comment and everyone is already signed', async () => {
+  it('posts an all-signed comment when there is no prior bot comment, everyone is already signed, and comment-when-signed is true', async () => {
+    setDefaultInputs({ 'comment-when-signed': 'true' })
     listCommentsInterceptor(http, [])
     const captured = captureJson(
       http.github(),
@@ -95,8 +96,7 @@ describe('prCommentSetup', () => {
     http.assertClean()
   })
 
-  it('posts nothing when everyone is signed, there is no prior bot comment, and comment-when-signed is false', async () => {
-    setDefaultInputs({ 'comment-when-signed': 'false' })
+  it('posts nothing by default when everyone is signed and there is no prior bot comment', async () => {
     listCommentsInterceptor(http, [])
 
     const prCommentSetup = loadModule()

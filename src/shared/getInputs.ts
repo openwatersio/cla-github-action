@@ -55,7 +55,7 @@ export const suggestRecheck = (): boolean => getBooleanInput('suggest-recheck')
  * signed. An existing comment is still updated either way.
  */
 export const commentWhenSigned = (): boolean =>
-  getBooleanInput('comment-when-signed', true)
+  getBooleanInput('comment-when-signed')
 
 /**
  * Whether the PR opener must be recorded as an author or co-author of at

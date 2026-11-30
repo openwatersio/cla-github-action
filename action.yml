@@ -29,7 +29,7 @@ inputs:
   custom-pr-sign-comment:
     description: "The signature to be committed in order to sign the CLA."
   custom-allsigned-prcomment:
-    description: "pull request comment when everyone has signed, defaults to **CLA Assistant Lite** All Contributors have signed the CLA."
+    description: "pull request comment when everyone has signed, defaults to **CLA Assistant Lite** All Contributors have signed the CLA. A new comment is posted only when `comment-when-signed` is true; otherwise this text replaces an existing comment."
   use-dco-flag:
     description: "Set this to true if you want to use a dco instead of a cla"
     default: "false"
@@ -42,11 +42,11 @@ inputs:
   comment-when-signed:
     description: >
       Post a comment on a pull request whose contributors have all signed.
-      Set to 'false' to comment only when someone still needs to sign, and
-      rely on the check or `status-context` status otherwise. An existing
-      comment is still updated when contributors sign, and the opener
-      authorship warning is still posted.
-    default: "true"
+      When 'false' (the default), the action comments only when someone still
+      needs to sign, and the check or `status-context` status reports the
+      result otherwise. An existing comment is still updated when contributors
+      sign, and the opener authorship warning is still posted.
+    default: "false"
   require-opener-as-author:
     description: >
       When 'true' (the default), fail the check if the Pull Request opener is

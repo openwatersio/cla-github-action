@@ -1,6 +1,6 @@
 import * as core from '@actions/core'
 import { installFakeGitHub, FakeGitHub } from '../testHelpers/fakeGithub'
-import { resetEnv, setDefaultInputs } from '../testHelpers/env'
+import { resetEnv, setDefaultInputs, setInput } from '../testHelpers/env'
 import { reloadOctokit, setContext } from '../testHelpers/context'
 
 async function runAction() {
@@ -86,8 +86,9 @@ describe('bug fixes', () => {
     })
   })
 
-  describe('C3: already-signed contributor with no prior bot comment gets feedback', () => {
+  describe('C3: already-signed contributor with no prior bot comment gets feedback when comment-when-signed is true', () => {
     it('posts an "all signed" bot comment instead of a silent no-op', async () => {
+      setInput('comment-when-signed', 'true')
       const watch = watchCore()
       fake.repo('acme', 'widgets').addPullRequest({
         number: 8,

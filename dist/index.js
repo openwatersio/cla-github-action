@@ -33357,7 +33357,7 @@ exports.suggestRecheck = suggestRecheck;
  * Whether to post a new comment on a pull request whose contributors have all
  * signed. An existing comment is still updated either way.
  */
-const commentWhenSigned = () => getBooleanInput('comment-when-signed', true);
+const commentWhenSigned = () => getBooleanInput('comment-when-signed');
 exports.commentWhenSigned = commentWhenSigned;
 /**
  * Whether the PR opener must be recorded as an author or co-author of at

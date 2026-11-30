@@ -140,7 +140,52 @@ describe('CLA action end-to-end scenarios', () => {
     ])
   })
 
-  it('Already-signed contributor opens a PR with no prior bot comment: posts an all-signed comment, file untouched', async () => {
+  it('Already-signed contributor opens a PR with no prior bot comment: posts nothing and passes, file untouched', async () => {
+    const watch = watchCore()
+    fake.repo('acme', 'widgets').addPullRequest({
+      number: 8,
+      head: { sha: 'headsha', ref: 'feature/again' },
+      commits: [{ author: { login: 'alice', id: 1001 } }]
+    })
+    fake.repo('acme', 'widgets').setFile('signatures/cla.json', {
+      signedContributors: [
+        {
+          name: 'alice',
+          id: 1001,
+          comment_id: 99,
+          created_at: '2024-01-01',
+          repoId: 1,
+          pullRequestNo: 3
+        }
+      ]
+    })
+
+    setContext({
+      owner: 'acme',
+      repo: 'widgets',
+      issueNumber: 8,
+      actor: 'alice',
+      eventName: 'pull_request_target',
+      payload: {
+        pull_request: { number: 8, state: 'open' },
+        repository: { id: fake.repo('acme', 'widgets').state.id },
+        action: 'opened'
+      }
+    })
+
+    await runAction()
+
+    const sigFile = fake
+      .repo('acme', 'widgets')
+      .getFile('signatures/cla.json') as any
+    expect(sigFile.signedContributors).toHaveLength(1)
+    expect(fake.repo('acme', 'widgets').listComments(8)).toHaveLength(0)
+    expect(watch.failures).toEqual([])
+    watch.restore()
+  })
+
+  it('Already-signed contributor opens a PR with no prior bot comment and comment-when-signed is true: posts an all-signed comment, file untouched', async () => {
+    setInput('comment-when-signed', 'true')
     const watch = watchCore()
     fake.repo('acme', 'widgets').addPullRequest({
       number: 8,

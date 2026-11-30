@@ -20,7 +20,8 @@ describe('getInputs wrappers', () => {
   const booleanInputs: Array<[keyof typeof inputs, string]> = [
     ['getUseDcoFlag', 'use-dco-flag'],
     ['lockPullRequestAfterMerge', 'lock-pullrequest-aftermerge'],
-    ['suggestRecheck', 'suggest-recheck']
+    ['suggestRecheck', 'suggest-recheck'],
+    ['commentWhenSigned', 'comment-when-signed']
   ]
 
   it.each(stringInputs)(
@@ -40,14 +41,6 @@ describe('getInputs wrappers', () => {
     expect((inputs[fn] as () => boolean)()).toBe(true)
     setInput(inputName, '')
     expect((inputs[fn] as () => boolean)()).toBe(false)
-  })
-
-  it('commentWhenSigned defaults to true and reads "false"', () => {
-    expect(inputs.commentWhenSigned()).toBe(true)
-    setInput('comment-when-signed', 'false')
-    expect(inputs.commentWhenSigned()).toBe(false)
-    setInput('comment-when-signed', 'true')
-    expect(inputs.commentWhenSigned()).toBe(true)
   })
 
   it('returns an empty string when the input is unset', () => {
