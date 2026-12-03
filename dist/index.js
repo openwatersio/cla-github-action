@@ -32522,6 +32522,11 @@ function prCommentSetup(committerMap, committers) {
         try {
             const claBotComment = yield getComment();
             if (!claBotComment) {
+                // An opener mismatch is posted even when everyone has signed: it explains a
+                // failure, or flags an opener the maintainers may want to look at.
+                if (signed && !committerMap.openerMismatch && !(0, getInputs_1.commentWhenSigned)()) {
+                    return;
+                }
                 return createComment(signed, committerMap);
             }
             else if (claBotComment === null || claBotComment === void 0 ? void 0 : claBotComment.id) {
@@ -33308,7 +33313,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.requireOpenerAsAuthor = exports.suggestRecheck = exports.lockPullRequestAfterMerge = exports.getCustomPrSignComment = exports.getUseDcoFlag = exports.getCustomAllSignedPrComment = exports.getCustomNotSignedPrComment = exports.getCreateFileCommitMessage = exports.getSignedCommitMessage = exports.getAllowListItem = exports.getBranch = exports.getHeadSha = exports.getStatusContext = exports.getPathToDocument = exports.getPathToSignatures = exports.getRemoteOrgName = exports.getRemoteRepoName = void 0;
+exports.requireOpenerAsAuthor = exports.commentWhenSigned = exports.suggestRecheck = exports.lockPullRequestAfterMerge = exports.getCustomPrSignComment = exports.getUseDcoFlag = exports.getCustomAllSignedPrComment = exports.getCustomNotSignedPrComment = exports.getCreateFileCommitMessage = exports.getSignedCommitMessage = exports.getAllowListItem = exports.getBranch = exports.getHeadSha = exports.getStatusContext = exports.getPathToDocument = exports.getPathToSignatures = exports.getRemoteOrgName = exports.getRemoteRepoName = void 0;
 const core = __importStar(__nccwpck_require__(7484));
 const getRemoteRepoName = () => {
     return core.getInput('remote-repository-name', { required: false });
@@ -33348,6 +33353,12 @@ const lockPullRequestAfterMerge = () => getBooleanInput('lock-pullrequest-afterm
 exports.lockPullRequestAfterMerge = lockPullRequestAfterMerge;
 const suggestRecheck = () => getBooleanInput('suggest-recheck');
 exports.suggestRecheck = suggestRecheck;
+/**
+ * Whether to post a new comment on a pull request whose contributors have all
+ * signed. An existing comment is still updated either way.
+ */
+const commentWhenSigned = () => getBooleanInput('comment-when-signed');
+exports.commentWhenSigned = commentWhenSigned;
 /**
  * Whether the PR opener must be recorded as an author or co-author of at
  * least one commit in the PR. When true (the default), an opener who is not

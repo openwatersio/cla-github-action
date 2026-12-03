@@ -20,7 +20,8 @@ describe('getInputs wrappers', () => {
   const booleanInputs: Array<[keyof typeof inputs, string]> = [
     ['getUseDcoFlag', 'use-dco-flag'],
     ['lockPullRequestAfterMerge', 'lock-pullrequest-aftermerge'],
-    ['suggestRecheck', 'suggest-recheck']
+    ['suggestRecheck', 'suggest-recheck'],
+    ['commentWhenSigned', 'comment-when-signed']
   ]
 
   it.each(stringInputs)(

@@ -54,9 +54,7 @@ describe('GitHub-resolved co-author identities', () => {
     repo.setFile('.cla.json', { signedContributors: [alice, bob] })
     await runAction()
     expect(failed).not.toHaveBeenCalled()
-    expect(repo.listComments(42)[0]!.body).toMatch(
-      /all contributors have signed/i
-    )
+    expect(repo.listComments(42)).toHaveLength(0)
   })
 
   it('records a legacy-address co-author under the resolved numeric ID using the same-repo storage token', async () => {
